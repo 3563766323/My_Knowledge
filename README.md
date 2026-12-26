@@ -24,6 +24,7 @@
 
 - **交互式知识图谱**：[index.html](index.html)  
   单文件离线界面，含总览、供电图谱、图谱工作台、回路台账、复核与变更、本体与数据 6 个标签。  
+  **首次打开需登录**：唯一授权账号为 **kewang**（初始密码见管理员交接信息，仓库不保存明文密码）；**无注册入口**。  
   最方便：Clone 或下载本仓库后直接双击 index.html；若要在线访问，可在 GitHub 仓库 **Settings → Pages** 选择 main 分支 / (root) 启用 GitHub Pages（.nojekyll 已添加）。
 - **图谱数据与说明**：[knowledge_graph_V4/README.md](knowledge_graph_V4/README.md)  
   规范节点/边 JSONL、CSV、Graph JSON、Cypher、schema、stats、validation、独立审计与可重跑脚本。
@@ -32,6 +33,13 @@
   - [PDF 预览](docs/WRT05-026-03_电气原理图全电路识别与知识图谱构建报告_甲方版_V4.1.pdf)
 - **正式台账 Excel**：[WRT05-026-03_全电路回路明细表_V4.1_正式版.xlsx](docs/WRT05-026-03_全电路回路明细表_V4.1_正式版.xlsx)
 - **界面使用说明**：[docs/界面说明.md](docs/界面说明.md)
+- **登录与部署说明**：[docs/登录与部署说明.md](docs/登录与部署说明.md)
+
+## 登录与访问控制
+
+- 登录页：唯一授权账号 kewang，无注册入口；登录状态保存在当前标签页 sessionStorage，状态栏右侧有“退出登录”。
+- 这是**静态前端访问门禁**，用于阻挡普通访客直接进入；公开仓库里的源文件、截图与数据仍可直接访问。若需要真正保密，请将仓库设为 Private，或部署到 ECS 时配合 Nginx 认证 / Cloudflare Access 等。
+- 静态部署：GitHub Pages 可直接托管；ECS 解压到 /var/www/kg，Nginx root 指向该目录即可（详见 docs/登录与部署说明.md）。
 
 ## 图谱结构
 
@@ -53,7 +61,7 @@
 - **数据副本**：data/（kg_nodes.jsonl、kg_edges.jsonl、kg_nodes.csv、kg_edges.csv、kg_triples.tsv、kg_graph.json、kg_schema.json、kg_stats.json、neo4j_import.cypher、kg_validation_report.md、independent_audit.md 等）
 - **可重跑数据工程**：knowledge_graph_V4/ 下有 build、validate、Cypher 导出脚本与完整 schema / supplement
 - **报告与交付文档**：docs/
-- **预览截图**：18 张 preview_*.png（15 张 1440×900 + 3 张 1920×1080）
+- **预览截图**：19 张 preview_*.png（15 张 1440×900 + 3 张 1920×1080 + preview_login.png 登录页）
 
 ## 领域口径与边界
 
@@ -68,5 +76,5 @@
 
 - 数据基准：**V4.1 全电路识别版**（2026-12-26 人工复核完成）
 - 图谱本体：**kg_v4_1_detail_v1.0**
-- 界面版本：**V4.1 详细版**（SHA-256 443fcca14a60884536cc7e73b176b9a26595ae79e470f12edf1729a9d8c7d488）
+- 界面版本：**V4.1 详细版 · 登录门禁版**（SHA-256 CEEDC6C7E9E423AC6476B3A664B0F028D67C1DE2E4B1D468D2F102A882BD929A）
 - 独立审计：数据层 PASS / 界面审计 PASS；4 条初轮保留项已关闭，1 项 P0 点击缺陷已修复并复测
