@@ -1,0 +1,507 @@
+{
+  "status": "PASS",
+  "passed": 100,
+  "total": 100,
+  "checks": [
+    {
+      "name": "交付文件齐全",
+      "pass": true,
+      "detail": "缺失: "
+    },
+    {
+      "name": "节点 id 唯一",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "边 id 唯一",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "无重复三元组",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "无悬空边",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "节点类型均已在 schema 声明",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "关系类型均已在 schema 声明",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "节点数 = 505",
+      "pass": true,
+      "detail": "505"
+    },
+    {
+      "name": "边数 = 1425",
+      "pass": true,
+      "detail": "1425"
+    },
+    {
+      "name": "所有关系端点类型合法",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "所有节点均带图证",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "所有边均带图证",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "所有图证编号均在 S01–S15 内",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "15 张图幅全部被引用",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "从 Drawing 出发可到达全部节点",
+      "pass": true,
+      "detail": "未到达: "
+    },
+    {
+      "name": "无孤立节点",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "节点类型统计一致",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "关系类型统计一致",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "kg_graph.json 与 JSONL 同构",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "源文件哈希未变：v4_circuits.json",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "源文件哈希未变：v4_diff.json",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "源文件哈希未变：WRT05-026-03_全电路回路明细表_V4.1_正式版.xlsx",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "源文件哈希记录完整",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "源台账 102 条",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "源台账开放待确认 0 项",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "源台账复核记录 13 项",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "源台账 20 个供电段",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "源台账 15 张图幅",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "旧 97 编号全部覆盖",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "新增 5 个编号与台账一致",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Circuit 节点 102 条",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Circuit 编号集合与源完全一致",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Circuit 属性逐字段忠实回填（102 × 全部源字段）",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "Circuit 各有且仅有 1 条主图证边（102）",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "主图证与 rows[].screen 一致",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "S15 补充确认 4 条边（P-30～P-33）",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "每条回路归属唯一供电段并被 Drawing 索引",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "供电段回路集合 = 源 rows.group（20 段 / 102 条）",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "102 条回路各接 1 个供电域且与 bus 一致",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "供电域分布 = 12 / 35 / 42 / 6 / 7",
+      "pass": true,
+      "detail": "Counter({'DC24': 42, 'AC220V': 35, 'AC380V': 12, 'BATTERY': 7, 'DC12': 6})"
+    },
+    {
+      "name": "供电域节点计数与分布一致",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Breaker 节点 91 个",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Breaker 编号集合 = 92 条 breaker 字段去重",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "PROTECTED_BY 边 92 条",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "92 有 QF 回路 → 对应断路器；10 无 QF 无保护边",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "breaker_basis = 91 direct + 1 inferred（P-105）",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "仅 QF83 为共享断路器（P-44 / P-77）",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "QF83 保留双整定 20A / 10A 且不强行合并",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "无源整定的 QFA/QFB/QFC 不被填料",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "每个断路器都被至少一条回路保护",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "主设备表的 7 个保护类设备均回填 breaker 节点",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Contactor 节点 84 个",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Contactor 编号集合 = contactor 字段拆并去重",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "USES_CONTACTOR 边 86 条（85 条记录，KM42/KM43 展开）",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "每条回路 contactor 字段与接触器边一致",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "接触器共享仅 K40、KM36（照原图重号）",
+      "pass": true,
+      "detail": "['K40', 'KM36']"
+    },
+    {
+      "name": "KM42 / KM43 接触器回填主设备信息",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CableSpec 节点 12 个",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CableSpec 集合 = cable 字段去重",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "USES_CABLE_SPEC 边 98 条",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "4 条备用回路无 cable，不制造规格边",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "1X25 的 CEFR/SA 限定保留在 CableSpec",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Subcode 节点 7 个、父回路 5 个、边 7 条",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "次段子码及父回路逐项一致（含错位编号）",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Sheet 节点 15 个",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "HAS_SHEET 15 条",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "图幅 row_ids / row_count / also_confirms 与源一致",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "S15 标记为补充图",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "图幅截图物理文件齐全（reports/全电路大观_V4/screens）",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "SupplyFamily 7 个",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "供电族标签/计数 = meta.counts.family",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CONTAINS_SECTION 20 条；每段恰属 1 族",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "供电段节点 20 个",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "供电段计数合计 102",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "PowerDomain 5 个",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "MainBus 4 个、AT_VOLTAGE 4 条",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "主母线电压制式映射 AC380V×2 / AC220V / DC24",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "03 主设备表重读仍为 16 行、4 母线",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "7 个 Equipment 节点逐字段回填 03 主设备表",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "4 个 MainBus 节点逐字段回填 03 主要母线",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "03 的 16 条主设备记录全部有图谱归属（断路器/接触器/主干设备/FA-10）",
+      "pass": true,
+      "detail": "16: []"
+    },
+    {
+      "name": "UPSTREAM_OF 18 条",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "UPSTREAM_OF 无环（供电段级 DAG）",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CONNECTS_BUS 20 条；均有 role/basis 且指向 MainBus",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "USES_EQUIPMENT 21 条",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CONNECTS_EQUIPMENT 7 条",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ReviewItem 13 个",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "13 条复核记录字段 / 图证逐项一致",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "复核图证边 26 条",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "复核 → 回路 51 条；Q-09 无回路；Q-12 16 条",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "复核引用回路均存在",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Q-01/Q-02/Q-03/Q-07/Q-08/Q-10 直指对应回路",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ChangeRecord 137 个",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "137 条字段变更逐项一致，并指向正确回路",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "diff 字段计数 = 12/10/41/24/50/0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ON_CIRCUIT 137 条 / HAS_CHANGE_RECORD 137 条",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "EVIDENCED_BY 163 条 = Circuit106 + MainBus16 + Equipment15 + ReviewItem26，且 evidence_role 全部齐备",
+      "pass": true,
+      "detail": "Counter({'Circuit': 106, 'ReviewItem': 26, 'MainBus': 16, 'Equipment': 15})"
+    },
+    {
+      "name": "QF83/K40 重号、KM36 重号均有 note 且保留双回路",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "CSV 行数 = 505 节点 + 1425 边（含表头）",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "kg_triples.tsv 行数 = 1426（含表头）",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}

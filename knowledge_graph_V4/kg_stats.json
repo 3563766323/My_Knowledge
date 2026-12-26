@@ -1,0 +1,125 @@
+{
+  "graph": "WRT05-026-03 全电路知识图谱 V4.1 详细版",
+  "ontology_version": "kg_v4_1_detail_v1.0",
+  "generated": "2026-12-26",
+  "source_hashes": {
+    "v4_circuits.json": "c1f8515a2d8334383c0bac876efce5ad37aa28f6cfb910820155c049a24bcca2",
+    "v4_diff.json": "87434bdeda70082026d2478291ce08a078b9ba279769f5385e9142ce5448dcf4",
+    "WRT05-026-03_全电路回路明细表_V4.1_正式版.xlsx": "89964260e73f6d8d2f8bc4c7db561c23723cf85bc85cb46ef67e3b27bdec720f"
+  },
+  "nodes": 505,
+  "edges": 1425,
+  "nodes_by_type": {
+    "Drawing": 1,
+    "Sheet": 15,
+    "SupplyFamily": 7,
+    "SupplySection": 20,
+    "PowerDomain": 5,
+    "MainBus": 4,
+    "Equipment": 7,
+    "Circuit": 102,
+    "Breaker": 91,
+    "Contactor": 84,
+    "CableSpec": 12,
+    "Subcode": 7,
+    "ReviewItem": 13,
+    "ChangeRecord": 137
+  },
+  "edges_by_relation": {
+    "HAS_SHEET": 15,
+    "HAS_FAMILY": 7,
+    "HAS_SECTION": 20,
+    "HAS_VOLTAGE_DOMAIN": 5,
+    "HAS_MAIN_BUS": 4,
+    "HAS_EQUIPMENT": 7,
+    "HAS_CIRCUIT": 102,
+    "HAS_BREAKER": 91,
+    "HAS_CONTACTOR": 84,
+    "HAS_CABLE_SPEC": 12,
+    "HAS_REVIEW": 13,
+    "HAS_CHANGE_RECORD": 137,
+    "CONTAINS_SECTION": 20,
+    "CONTAINS_CIRCUIT": 102,
+    "HAS_SUBCODE": 7,
+    "ON_VOLTAGE_DOMAIN": 102,
+    "PROTECTED_BY": 92,
+    "USES_CONTACTOR": 86,
+    "USES_CABLE_SPEC": 98,
+    "EVIDENCED_BY": 163,
+    "CONNECTS_EQUIPMENT": 7,
+    "USES_EQUIPMENT": 21,
+    "CONNECTS_BUS": 20,
+    "AT_VOLTAGE": 4,
+    "UPSTREAM_OF": 18,
+    "ADDRESSES_CIRCUIT": 51,
+    "ON_CIRCUIT": 137
+  },
+  "circuits": {
+    "total": 102,
+    "with_breaker": 92,
+    "breaker_direct": 91,
+    "breaker_inferred": 1,
+    "no_breaker": 10,
+    "distinct_breakers": 91,
+    "breaker_protection_edges": 92,
+    "contactor_records": 85,
+    "contactor_edges": 86,
+    "distinct_contactors": 84,
+    "distinct_cables": 12,
+    "cable_edges": 98,
+    "without_cable": 4,
+    "with_power": 83,
+    "with_subcode": 5,
+    "subcodes": 7,
+    "groups": 20,
+    "sheets": 15,
+    "kinds": {
+      "feeder": 10,
+      "load": 80,
+      "spare": 4,
+      "battery": 7,
+      "aux": 1
+    },
+    "buses": {
+      "AC380V": 12,
+      "AC220V": 35,
+      "DC24": 42,
+      "DC12": 6,
+      "BATTERY": 7
+    },
+    "states": {
+      "常规": 85,
+      "备用": 5,
+      "正常": 3,
+      "应急": 9
+    },
+    "confidence": {
+      "high": 92,
+      "medium": 10
+    },
+    "with_phase": 30,
+    "review": {
+      "resolved": 13,
+      "open": 0
+    },
+    "changes": {
+      "total": 137,
+      "fields": {
+        "name": 24,
+        "power": 41,
+        "cable": 0,
+        "breaker": 12,
+        "rating_a": 10,
+        "contactor": 50
+      }
+    }
+  },
+  "quality": {
+    "note": "所有计数由生成脚本从 v4_circuits.json / v4_diff.json / 03 主设备表直接计算；详细校验见 kg_validation_report.md。",
+    "no_dangling_edges": true,
+    "no_duplicate_ids": true,
+    "no_duplicate_triples": true,
+    "all_nodes_have_evidence": true,
+    "all_edges_have_evidence": true
+  }
+}

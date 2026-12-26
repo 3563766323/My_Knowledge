@@ -1,0 +1,467 @@
+{
+  "name": "WRT05-026-03 全电路知识图谱 V4.1 详细版",
+  "ontology_version": "kg_v4_1_detail_v1.0",
+  "scope": "按 V4.1 人工复核版全量台账重构的实体—关系知识图谱：图纸/图幅 → 供电族/供电段/主母线/主干设备 → 回路 → 断路器/接触器/电缆规格/次段子码 → 图证，并附复核记录与旧版字段差异。",
+  "source_of_truth": [
+    "reports/全电路大观_V4/v4_circuits.json（102 回路 / 20 供电段 / 15 图幅 / 13 复核记录）",
+    "reports/全电路大观_V4/v4_diff.json（137 条字段变更）",
+    "reports/全电路大观_V4/WRT05-026-03_全电路回路明细表_V4.1_正式版.xlsx（03_主干设备与母线）"
+  ],
+  "id_conventions": {
+    "Drawing": "drawing:WRT05-026-03",
+    "Sheet": "sheet:S01 … sheet:S15",
+    "SupplyFamily": "family:<family_id>",
+    "SupplySection": "section:<group_id>",
+    "PowerDomain": "domain:<bus value>",
+    "MainBus": "bus:<code>",
+    "Equipment": "equipment:<key>",
+    "Circuit": "circuit:<code>",
+    "Breaker": "breaker:<QF code>",
+    "Contactor": "contactor:<K code>",
+    "CableSpec": "cable:<spec>",
+    "Subcode": "subcode:<label>",
+    "ReviewItem": "review:Q-01 … review:Q-13",
+    "ChangeRecord": "change:0001 … change:0137"
+  },
+  "node_types": {
+    "Drawing": {
+      "label": "图纸",
+      "layer": "document",
+      "description": "整套 WRT05-026-03 电气原理图文档节点。",
+      "count": 1
+    },
+    "Sheet": {
+      "label": "图幅",
+      "layer": "document",
+      "description": "15 张图幅及 P-103 补图 S15；提供图像证据与图幅位置。",
+      "count": 15
+    },
+    "SupplyFamily": {
+      "label": "供电族",
+      "layer": "supply",
+      "description": "按供电性质归并的 7 个族（AC380、P-TM、AC220、DC24、DC12、应急电池、辅助）。",
+      "count": 7
+    },
+    "SupplySection": {
+      "label": "供电段",
+      "layer": "supply",
+      "description": "V4.1 的 20 个供电段，是图谱的供电层级导航。",
+      "count": 20
+    },
+    "PowerDomain": {
+      "label": "供电域",
+      "layer": "supply",
+      "description": "由回路 bus 字段得到的 5 个供电域：AC380V / AC220V / DC24 / DC12 / BATTERY。",
+      "count": 5
+    },
+    "MainBus": {
+      "label": "主母线",
+      "layer": "supply",
+      "description": "03_主干设备与母线 中列出的 4 条主要母线。",
+      "count": 4
+    },
+    "Equipment": {
+      "label": "主干设备",
+      "layer": "equipment",
+      "description": "变压器、变换器、UPS、应急蓄电池组及无编号保护元件；变换器按供电段归并。",
+      "count": 7
+    },
+    "Circuit": {
+      "label": "回路",
+      "layer": "circuit",
+      "description": "V4.1 的 102 条回路 / 支路（80 负载 + 10 馈线 + 7 电池 + 4 备用 + 1 辅助）。",
+      "count": 102
+    },
+    "Breaker": {
+      "label": "断路器",
+      "layer": "component",
+      "description": "由 breaker 字段归并的 91 个断路器编号；QF83 按原图重号，节点数少于保护边数 1。",
+      "count": 91
+    },
+    "Contactor": {
+      "label": "接触器",
+      "layer": "component",
+      "description": "由 contactor 字段归并的 84 个接触器编号；KM36、K40 按原图重号。",
+      "count": 84
+    },
+    "CableSpec": {
+      "label": "电缆规格",
+      "layer": "component",
+      "description": "由 cable 字段归并的 12 个电缆规格（另有 4 条备用无电缆规格）。",
+      "count": 12
+    },
+    "Subcode": {
+      "label": "次段子码",
+      "layer": "circuit",
+      "description": "7 个照图保留的次段子码（5 个父回路），原编号与父回路编号有意错位。",
+      "count": 7
+    },
+    "ReviewItem": {
+      "label": "复核记录",
+      "layer": "audit",
+      "description": "Q-01～Q-13 复核回复；本版 13 项全部已解决 / 已确认。",
+      "count": 13
+    },
+    "ChangeRecord": {
+      "label": "字段变更",
+      "layer": "audit",
+      "description": "旧台账 → V4.1 的 137 条逐字段差异；用于审计追溯。",
+      "count": 137
+    }
+  },
+  "relation_types": {
+    "HAS_SHEET": {
+      "label": "包含图幅",
+      "layer": "document",
+      "description": "图纸 → 15 张图幅。",
+      "from": [
+        "Drawing"
+      ],
+      "to": [
+        "Sheet"
+      ],
+      "count": 15
+    },
+    "HAS_FAMILY": {
+      "label": "包含供电族",
+      "layer": "document",
+      "description": "图纸 → 7 个供电族。",
+      "from": [
+        "Drawing"
+      ],
+      "to": [
+        "SupplyFamily"
+      ],
+      "count": 7
+    },
+    "HAS_SECTION": {
+      "label": "包含供电段",
+      "layer": "document",
+      "description": "图纸 → 20 个供电段。",
+      "from": [
+        "Drawing"
+      ],
+      "to": [
+        "SupplySection"
+      ],
+      "count": 20
+    },
+    "HAS_VOLTAGE_DOMAIN": {
+      "label": "包含供电域",
+      "layer": "document",
+      "description": "图纸 → 5 个供电域。",
+      "from": [
+        "Drawing"
+      ],
+      "to": [
+        "PowerDomain"
+      ],
+      "count": 5
+    },
+    "HAS_MAIN_BUS": {
+      "label": "包含主母线",
+      "layer": "document",
+      "description": "图纸 → 4 条主母线。",
+      "from": [
+        "Drawing"
+      ],
+      "to": [
+        "MainBus"
+      ],
+      "count": 4
+    },
+    "HAS_EQUIPMENT": {
+      "label": "包含主干设备",
+      "layer": "document",
+      "description": "图纸 → 7 个主干设备节点。",
+      "from": [
+        "Drawing"
+      ],
+      "to": [
+        "Equipment"
+      ],
+      "count": 7
+    },
+    "HAS_CIRCUIT": {
+      "label": "包含回路",
+      "layer": "document",
+      "description": "图纸 → 102 条回路。",
+      "from": [
+        "Drawing"
+      ],
+      "to": [
+        "Circuit"
+      ],
+      "count": 102
+    },
+    "HAS_BREAKER": {
+      "label": "包含断路器",
+      "layer": "document",
+      "description": "图纸 → 91 个断路器编号。",
+      "from": [
+        "Drawing"
+      ],
+      "to": [
+        "Breaker"
+      ],
+      "count": 91
+    },
+    "HAS_CONTACTOR": {
+      "label": "包含接触器",
+      "layer": "document",
+      "description": "图纸 → 84 个接触器编号。",
+      "from": [
+        "Drawing"
+      ],
+      "to": [
+        "Contactor"
+      ],
+      "count": 84
+    },
+    "HAS_CABLE_SPEC": {
+      "label": "包含电缆规格",
+      "layer": "document",
+      "description": "图纸 → 12 个电缆规格。",
+      "from": [
+        "Drawing"
+      ],
+      "to": [
+        "CableSpec"
+      ],
+      "count": 12
+    },
+    "HAS_REVIEW": {
+      "label": "包含复核记录",
+      "layer": "document",
+      "description": "图纸 → 13 条复核回复。",
+      "from": [
+        "Drawing"
+      ],
+      "to": [
+        "ReviewItem"
+      ],
+      "count": 13
+    },
+    "HAS_CHANGE_RECORD": {
+      "label": "包含字段变更",
+      "layer": "document",
+      "description": "图纸 → 137 条旧版差异记录。",
+      "from": [
+        "Drawing"
+      ],
+      "to": [
+        "ChangeRecord"
+      ],
+      "count": 137
+    },
+    "CONTAINS_SECTION": {
+      "label": "含供电段",
+      "layer": "supply",
+      "description": "供电族 → 其下供电段。",
+      "from": [
+        "SupplyFamily"
+      ],
+      "to": [
+        "SupplySection"
+      ],
+      "count": 20
+    },
+    "CONTAINS_CIRCUIT": {
+      "label": "含回路",
+      "layer": "supply",
+      "description": "供电段 → 其下回路。",
+      "from": [
+        "SupplySection"
+      ],
+      "to": [
+        "Circuit"
+      ],
+      "count": 102
+    },
+    "HAS_SUBCODE": {
+      "label": "含次段子码",
+      "layer": "circuit",
+      "description": "父回路 → 照图保留的次段子码。",
+      "from": [
+        "Circuit"
+      ],
+      "to": [
+        "Subcode"
+      ],
+      "count": 7
+    },
+    "ON_VOLTAGE_DOMAIN": {
+      "label": "接入供电域",
+      "layer": "supply",
+      "description": "回路 → 由 bus 字段确定的供电域。",
+      "from": [
+        "Circuit"
+      ],
+      "to": [
+        "PowerDomain"
+      ],
+      "count": 102
+    },
+    "PROTECTED_BY": {
+      "label": "保护",
+      "layer": "circuit",
+      "description": "回路 → breaker 字段所指断路器（92 条；10 条无 QF）。",
+      "from": [
+        "Circuit"
+      ],
+      "to": [
+        "Breaker"
+      ],
+      "count": 92
+    },
+    "USES_CONTACTOR": {
+      "label": "带接触器",
+      "layer": "circuit",
+      "description": "回路 → contactor 字段所指接触器（85 条记录，展开为 86 条边）。",
+      "from": [
+        "Circuit"
+      ],
+      "to": [
+        "Contactor"
+      ],
+      "count": 86
+    },
+    "USES_CABLE_SPEC": {
+      "label": "使用电缆规格",
+      "layer": "circuit",
+      "description": "回路 → cable 字段所指电缆规格（98 条；4 条备用未标）。",
+      "from": [
+        "Circuit"
+      ],
+      "to": [
+        "CableSpec"
+      ],
+      "count": 98
+    },
+    "EVIDENCED_BY": {
+      "label": "图证指向",
+      "layer": "evidence",
+      "description": "回路 / 主母线 / 主干设备 / 复核记录 → 图幅。回路含 102 条主图证和 4 条 S15 补充确认。",
+      "from": [
+        "Circuit",
+        "MainBus",
+        "Equipment",
+        "ReviewItem"
+      ],
+      "to": [
+        "Sheet"
+      ],
+      "count": 163
+    },
+    "CONNECTS_EQUIPMENT": {
+      "label": "连接主干设备",
+      "layer": "equipment",
+      "description": "特定回路 → 其直接连接的主干设备（P-104/P-105、P-107、P-108/P-109）。",
+      "from": [
+        "Circuit"
+      ],
+      "to": [
+        "Equipment"
+      ],
+      "count": 7
+    },
+    "USES_EQUIPMENT": {
+      "label": "关联主干设备",
+      "layer": "equipment",
+      "description": "供电段 → 该供电段涉及的主干设备（变换器按供电段归并）。",
+      "from": [
+        "SupplySection"
+      ],
+      "to": [
+        "Equipment"
+      ],
+      "count": 21
+    },
+    "CONNECTS_BUS": {
+      "label": "接入主母线",
+      "layer": "supply",
+      "description": "供电段 → 主母线；role 说明汇入 / 引自 / 送往 / 经 100A 或 50A 二极管接。",
+      "from": [
+        "SupplySection"
+      ],
+      "to": [
+        "MainBus"
+      ],
+      "count": 20
+    },
+    "AT_VOLTAGE": {
+      "label": "电压制式",
+      "layer": "supply",
+      "description": "主母线 → 供电域。",
+      "from": [
+        "MainBus"
+      ],
+      "to": [
+        "PowerDomain"
+      ],
+      "count": 4
+    },
+    "UPSTREAM_OF": {
+      "label": "上游供电段",
+      "layer": "supply",
+      "description": "供电段级上下游，依据 groups[].path / desc 整理；省略中间设备细节。",
+      "from": [
+        "SupplySection"
+      ],
+      "to": [
+        "SupplySection"
+      ],
+      "count": 18
+    },
+    "ADDRESSES_CIRCUIT": {
+      "label": "涉及回路",
+      "layer": "audit",
+      "description": "复核回复 → 其讨论到的回路（按回复正文匹配，Q-09 无回路）。",
+      "from": [
+        "ReviewItem"
+      ],
+      "to": [
+        "Circuit"
+      ],
+      "count": 51
+    },
+    "ON_CIRCUIT": {
+      "label": "指向回路",
+      "layer": "audit",
+      "description": "字段变更 → 对应回路。",
+      "from": [
+        "ChangeRecord"
+      ],
+      "to": [
+        "Circuit"
+      ],
+      "count": 137
+    }
+  },
+  "layers": {
+    "document": "图纸 / 图幅 / 目录索引",
+    "supply": "供电族 → 供电段 → 供电域 / 主母线 / 主干设备",
+    "circuit": "102 条回路与次段子码",
+    "component": "断路器 / 接触器 / 电缆规格",
+    "equipment": "主干设备（变压器、变换器、UPS、电池组、保护元件）",
+    "audit": "复核记录与旧版字段差异",
+    "evidence": "图证关系"
+  },
+  "evidence_model": {
+    "evidence": "节点 / 边上的 Sxx 图幅编号，均在 15 张图幅（S01–S15）内；图幅节点指向 screens/Sxx.png。",
+    "evidence_role": "EVIDENCED_BY 的 properties.evidence_role：primary（102 回路主图证）、also_confirms（4 条 S15 补充确认）、main_bus（16）、equipment（15）、review（26）。",
+    "locator": "Circuit.properties.locator 给出图幅内位置描述；其余节点通过 03 图证列或分组路径定位。",
+    "scope": "整理层关系的 evidence 取相关端点图幅的并集（例如 G01–G09→变换器边带 S08–S13）；它是关联图幅集合，不是最小充分证据。Circuit 的 evidence 才是精确的 row.screen=[Sxx]。",
+    "confidence": "high / medium；Circuit 沿用 V4.1 源的 confidence；边 generally high=直读/可回溯整理，medium=沿用 medium 回路或推定（AUX→AC380V 主母线 2 条边按 medium 标注）。"
+  },
+  "notes": [
+    "本图谱不是新的识别版本；它是对 V4.1 人工复核台账的实体—关系化重构。",
+    "UPSTREAM_OF / CONNECTS_BUS / USES_EQUIPMENT / CONNECTS_EQUIPMENT 是依据 V4.1 供电段 path/desc 与 03 主干设备表整理的阅读层关系，不改变台账事实。AUX→AC380V 主母线归属为推定（2 条边 medium）；其余整理层边为可回溯整理。",
+    "137 条 ChangeRecord 只覆盖 V4.1 旧版差异的 6 个业务字段（name/power/cable/breaker/rating_a/contactor），不含 confidence 等元数据变化；旧 rated_current_a 为字符串，新 rating_a 为整数。",
+    "03 的 FA-10 行没有独立 Equipment 节点，由同名 circuit:FA-10 承接；03 的 16 行 = 7 保护类 breaker + 2 接触器 + 7 Equipment + FA-10 回路。",
+    "断路器按编号归并：QF83 原图重号（P-44 20A / P-77 10A）；接触器 KM36、K40 原图重号；次段子码按原图错位保留。",
+    "4 条未编号备用回路（SP-01～SP-04）在 V4.1 中未给电缆规格；图谱不制造 CableSpec 节点。",
+    "P-105→QFC NSX50N 为唯一跨图推断（medium）；其余 breaker 为 direct。",
+    "开放待确认 0 项；复核记录 13 项全部为已解决 / 已确认。"
+  ]
+}

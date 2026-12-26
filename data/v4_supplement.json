@@ -1,0 +1,711 @@
+{
+  "note": "本文件仅记录在原始 V4.1 字段之外做出的可回溯阅读层映射；不引入新的电气事实。",
+  "main_devices": [
+    {
+      "seq": 1,
+      "category": "进线保护",
+      "identifier": "QFA",
+      "spec": "NSX100N（100A 框架）",
+      "function": "P-100 进线（机舱→AC380V 主母线）",
+      "note": "图面仅印型号，未另标额定电流。",
+      "sheet_ref": "S01",
+      "sheets": [
+        "S01"
+      ]
+    },
+    {
+      "seq": 2,
+      "category": "进线保护",
+      "identifier": "QFB",
+      "spec": "NSX100N（100A 框架）",
+      "function": "P-101 进线（机舱→AC380V 主母线）",
+      "note": "图面仅印型号，未另标额定电流。",
+      "sheet_ref": "S02",
+      "sheets": [
+        "S02"
+      ]
+    },
+    {
+      "seq": 3,
+      "category": "进线保护",
+      "identifier": "QF1",
+      "spec": "50A",
+      "function": "P-102 进线（机舱→AC380V 主母线）",
+      "note": "—",
+      "sheet_ref": "S02",
+      "sheets": [
+        "S02"
+      ]
+    },
+    {
+      "seq": 4,
+      "category": "外接插座保护",
+      "identifier": "QF2",
+      "spec": "40A",
+      "function": "P-103 外接插座支路",
+      "note": "由 P-102 上游分支（QF1 前）经 KM42 / KM43 → P-103 3X16；S15 补图。",
+      "sheet_ref": "S15",
+      "sheets": [
+        "S15"
+      ]
+    },
+    {
+      "seq": 5,
+      "category": "AC220V 总保护",
+      "identifier": "QFC",
+      "spec": "NSX50N（50A 框架）",
+      "function": "P-105 → AC220V 母线总保护",
+      "note": "图面仅印型号，未另标额定；P-105→QFC 为跨图推断。",
+      "sheet_ref": "S03",
+      "sheets": [
+        "S03"
+      ]
+    },
+    {
+      "seq": 6,
+      "category": "变压器",
+      "identifier": "P-TM",
+      "spec": "16kVA · 390 / 230 V",
+      "function": "AC380V → AC220V；仪器舱",
+      "note": "一次侧 P-104 由 QF8 32A；二次侧 P-105 3X25。",
+      "sheet_ref": "S02",
+      "sheets": [
+        "S02"
+      ]
+    },
+    {
+      "seq": 7,
+      "category": "支路保护",
+      "identifier": "QF8",
+      "spec": "32A",
+      "function": "P-104 → P-TM 一次侧",
+      "note": "—",
+      "sheet_ref": "S02",
+      "sheets": [
+        "S02"
+      ]
+    },
+    {
+      "seq": 8,
+      "category": "馈线保护",
+      "identifier": "QF5",
+      "spec": "10A",
+      "function": "P-106 2X16 馈线",
+      "note": "下侧经 S08 无标注开关接下部 AC380V。",
+      "sheet_ref": "S01,S08",
+      "sheets": [
+        "S01",
+        "S08"
+      ]
+    },
+    {
+      "seq": 9,
+      "category": "电池保护",
+      "identifier": "100A 保护元件",
+      "spec": "100A（疑熔断器）",
+      "function": "P-109 → BAT-RAIL",
+      "note": "无器件编号；100A 为保护元件，不是断路器。",
+      "sheet_ref": "S08",
+      "sheets": [
+        "S08"
+      ]
+    },
+    {
+      "seq": 10,
+      "category": "电池并接",
+      "identifier": "50A 二极管 ×3",
+      "spec": "50A",
+      "function": "BAT-RAIL → G01 / G02 / G03",
+      "note": "无器件编号；图上未标方向/极性。",
+      "sheet_ref": "S08–S10",
+      "sheets": [
+        "S08",
+        "S09",
+        "S10"
+      ]
+    },
+    {
+      "seq": 11,
+      "category": "电源变换",
+      "identifier": "AC380→DC24 变换器",
+      "spec": "×10",
+      "function": "G01–G09 负载段 9 台 + P-108 充电 1 台",
+      "note": "原图无设备位号；本表以 G01–G09 归并。",
+      "sheet_ref": "S08–S13",
+      "sheets": [
+        "S08",
+        "S09",
+        "S10",
+        "S11",
+        "S12",
+        "S13"
+      ]
+    },
+    {
+      "seq": 12,
+      "category": "电源变换",
+      "identifier": "DC24→DC12 变换器",
+      "spec": "×3",
+      "function": "DC12-G01 / G02 / G03",
+      "note": "S09 一台；S13 两台。",
+      "sheet_ref": "S09,S13",
+      "sheets": [
+        "S09",
+        "S13"
+      ]
+    },
+    {
+      "seq": 13,
+      "category": "UPS 电源",
+      "identifier": "UPS 电源模块",
+      "spec": "容量/输出电压未标",
+      "function": "P-107 输入；右侧 AC220V 母线",
+      "note": "左侧 QF38 10A 接入；右侧接 AC220V 母线。",
+      "sheet_ref": "S05",
+      "sheets": [
+        "S05"
+      ]
+    },
+    {
+      "seq": 14,
+      "category": "应急电池",
+      "identifier": "应急蓄电池组",
+      "spec": "6 只电池符号；P-85–P-91",
+      "function": "DC24 应急电源",
+      "note": "2 排×3 列；1X25 CEFR/SA；极性/容量未标。",
+      "sheet_ref": "S07",
+      "sheets": [
+        "S07"
+      ]
+    },
+    {
+      "seq": 15,
+      "category": "控制",
+      "identifier": "KM42 / KM43",
+      "spec": "接触器",
+      "function": "P-103 外接插座支路",
+      "note": "位于 QF2 40A 之后、P-103 3X16 之前。",
+      "sheet_ref": "S15",
+      "sheets": [
+        "S15"
+      ]
+    },
+    {
+      "seq": 16,
+      "category": "辅助支路",
+      "identifier": "FA-10",
+      "spec": "2X1.5",
+      "function": "自施放报警箱 FA-A（仪器舱）",
+      "note": "接 AC380V；无 QF；风、油机遥切信号。",
+      "sheet_ref": "S01",
+      "sheets": [
+        "S01"
+      ]
+    }
+  ],
+  "main_buses": [
+    {
+      "seq": 1,
+      "name": "AC380V 主母线",
+      "voltage": "AC380V",
+      "source": "机舱三路进线 P-100 / P-101 / P-102，经 QFA / QFB / QF1",
+      "scope": "6 条直供（QF3–QF7、QF43）、P-104→P-TM、P-103 支路",
+      "note": "三路进线并接；P-103 从 P-102 上游分支引出。",
+      "sheet_ref": "S01–S03",
+      "sheets": [
+        "S01",
+        "S02",
+        "S03"
+      ]
+    },
+    {
+      "seq": 2,
+      "name": "下部 AC380V 变换器母线",
+      "voltage": "AC380V",
+      "source": "P-106 2X16 → S08 无标注开关",
+      "scope": "10 台 AC380→DC24 变换器（9 台负载 + 1 台充电）",
+      "note": "原图无母线编号。",
+      "sheet_ref": "S08–S13",
+      "sheets": [
+        "S08",
+        "S09",
+        "S10",
+        "S11",
+        "S12",
+        "S13"
+      ]
+    },
+    {
+      "seq": 3,
+      "name": "AC220V 母线",
+      "voltage": "AC220V",
+      "source": "P-TM 二次 → P-105 3X25 → QFC NSX50N",
+      "scope": "QF9–QF42，共 34 条支路",
+      "note": "33 条 P 码 + 1 条未编号备用。",
+      "sheet_ref": "S03–S06",
+      "sheets": [
+        "S03",
+        "S04",
+        "S05",
+        "S06"
+      ]
+    },
+    {
+      "seq": 4,
+      "name": "BAT-RAIL 电池母线",
+      "voltage": "DC24",
+      "source": "应急蓄电池组 → P-109 → 100A",
+      "scope": "经 3×50A 二极管接 G01 / G02 / G03",
+      "note": "电池极性/容量图上未标。",
+      "sheet_ref": "S08–S10",
+      "sheets": [
+        "S08",
+        "S09",
+        "S10"
+      ]
+    }
+  ],
+  "upstream_links": [
+    {
+      "from": "section:AC380-IN",
+      "to": "section:AC380-MAIN",
+      "basis": "机舱三路进线 P-100 / P-101 / P-102 经 QFA / QFB / QF1 汇入 AC380V 主母线（AC380-IN 描述；AC380-MAIN 起点）。"
+    },
+    {
+      "from": "section:AC380-IN",
+      "to": "section:AC380-OUT",
+      "basis": "P-103 由 P-102 3X16 的上游分支（QF1 50A 前）引出（AC380-OUT 描述，S15）。"
+    },
+    {
+      "from": "section:AC380-MAIN",
+      "to": "section:P-TM",
+      "basis": "AC380V 主母线 → QF8 32A → P-104 → P-TM（P-TM 供电段路径）。"
+    },
+    {
+      "from": "section:AC380-MAIN",
+      "to": "section:AUX",
+      "basis": "AC380V 母线 → FA-10 2X1.5 → 自施放报警箱 FA-A（AUX 路径）。主母线归属为整理层推定：03 主母线 scope 未列 FA-10，S01 中 FA-10 自仪器舱边界引出；故该边 confidence=medium。"
+    },
+    {
+      "from": "section:P-TM",
+      "to": "section:AC220-MAIN",
+      "basis": "P-TM 二次 → P-105 → QFC NSX50N → AC220V 母线（P-TM 路径）。"
+    },
+    {
+      "from": "section:AC380-MAIN",
+      "to": "section:DC24-G01",
+      "basis": "P-106 → 下部 AC380V → AC380→DC24 变换器 01 → QF44…QF50 → DC24 段 G01（供电段路径）。"
+    },
+    {
+      "from": "section:AC380-MAIN",
+      "to": "section:DC24-G02",
+      "basis": "P-106 → 下部 AC380V → AC380→DC24 变换器 02 → QF51…QF60 → DC24 段 G02（供电段路径）。"
+    },
+    {
+      "from": "section:AC380-MAIN",
+      "to": "section:DC24-G03",
+      "basis": "P-106 → 下部 AC380V → AC380→DC24 变换器 03 → QF61…QF64 → DC24 段 G03（供电段路径）。"
+    },
+    {
+      "from": "section:AC380-MAIN",
+      "to": "section:DC24-G04",
+      "basis": "P-106 → 下部 AC380V → AC380→DC24 变换器 04 → QF65…QF68（供电段路径）。"
+    },
+    {
+      "from": "section:AC380-MAIN",
+      "to": "section:DC24-G05",
+      "basis": "P-106 → 下部 AC380V → AC380→DC24 变换器 05 → QF69…QF74（供电段路径）。"
+    },
+    {
+      "from": "section:AC380-MAIN",
+      "to": "section:DC24-G06",
+      "basis": "P-106 → 下部 AC380V → AC380→DC24 变换器 06 → QF79…QF81 / QF87 / QF88（供电段路径）。"
+    },
+    {
+      "from": "section:AC380-MAIN",
+      "to": "section:DC24-G07",
+      "basis": "P-106 → 下部 AC380V → AC380→DC24 变换器 07 → QF82…QF86（供电段路径）。"
+    },
+    {
+      "from": "section:AC380-MAIN",
+      "to": "section:DC24-G08",
+      "basis": "P-106 → 下部 AC380V → AC380→DC24 变换器 08 → QF84 / QF85（供电段路径）。"
+    },
+    {
+      "from": "section:AC380-MAIN",
+      "to": "section:DC24-G09",
+      "basis": "P-106 → 下部 AC380V → AC380→DC24 变换器 09 → QF89 / 2 台 DC24→DC12 变换器（供电段路径）。"
+    },
+    {
+      "from": "section:AC380-MAIN",
+      "to": "section:BAT-LINK",
+      "basis": "P-106 → 下部 AC380V → AC380→DC24 变换器（S08 下）→ P-108 → 应急蓄电池组（BAT-LINK 路径）。"
+    },
+    {
+      "from": "section:DC24-G02",
+      "to": "section:DC12-G01",
+      "basis": "DC24-G02 → DC24→DC12 变换器（S09）→ QF58 / QF59 → DC12 段 G01（供电段路径）。"
+    },
+    {
+      "from": "section:DC24-G09",
+      "to": "section:DC12-G02",
+      "basis": "DC24-G09 → DC24→DC12 变换器（S13 上）→ QF77 / QF78 → DC12 段 G02（供电段路径）。"
+    },
+    {
+      "from": "section:DC24-G09",
+      "to": "section:DC12-G03",
+      "basis": "DC24-G09 → DC24→DC12 变换器（S13 下）→ QF75 / QF76 → DC12 段 G03（供电段路径）。"
+    }
+  ],
+  "section_bus_links": [
+    {
+      "from": "section:AC380-IN",
+      "to": "bus:AC380V-MAIN",
+      "role": "汇入",
+      "basis": "三路进线并接至 AC380V 主母线（03 主要母线；AC380-IN 描述）。"
+    },
+    {
+      "from": "section:AC380-MAIN",
+      "to": "bus:AC380V-MAIN",
+      "role": "引自",
+      "basis": "AC380V 主母线 → QF3 / QF4 / QF5 / QF6 / QF7 / QF43 → 支路（AC380-MAIN 路径）。"
+    },
+    {
+      "from": "section:AUX",
+      "to": "bus:AC380V-MAIN",
+      "role": "引自（推定）",
+      "basis": "AC380V 母线 → FA-10 2X1.5（AUX 路径）。03 主母线 scope 未列 FA-10、S01 未直接落在母线，具体归属主母线属整理层推定；故该边 confidence=medium。"
+    },
+    {
+      "from": "section:P-TM",
+      "to": "bus:AC380V-MAIN",
+      "role": "引自",
+      "basis": "AC380V 主母线 → QF8 32A → P-104 → P-TM（P-TM 路径）。"
+    },
+    {
+      "from": "section:P-TM",
+      "to": "bus:AC220V-MAIN",
+      "role": "送往",
+      "basis": "P-TM 二次 → P-105 → QFC NSX50N → AC220V 母线（P-TM 路径）。"
+    },
+    {
+      "from": "section:AC220-MAIN",
+      "to": "bus:AC220V-MAIN",
+      "role": "引自",
+      "basis": "QFC NSX50N → AC220V 母线 → QF9…QF42（AC220-MAIN 路径）。"
+    },
+    {
+      "from": "section:DC24-G01",
+      "to": "bus:AC380V-LOWER",
+      "role": "引自",
+      "basis": "下部 AC380V → AC380→DC24 变换器 01（DC24-G01 路径）。"
+    },
+    {
+      "from": "section:DC24-G02",
+      "to": "bus:AC380V-LOWER",
+      "role": "引自",
+      "basis": "下部 AC380V → AC380→DC24 变换器 02（DC24-G02 路径）。"
+    },
+    {
+      "from": "section:DC24-G03",
+      "to": "bus:AC380V-LOWER",
+      "role": "引自",
+      "basis": "下部 AC380V → AC380→DC24 变换器 03（DC24-G03 路径）。"
+    },
+    {
+      "from": "section:DC24-G04",
+      "to": "bus:AC380V-LOWER",
+      "role": "引自",
+      "basis": "下部 AC380V → AC380→DC24 变换器 04（DC24-G04 路径）。"
+    },
+    {
+      "from": "section:DC24-G05",
+      "to": "bus:AC380V-LOWER",
+      "role": "引自",
+      "basis": "下部 AC380V → AC380→DC24 变换器 05（DC24-G05 路径）。"
+    },
+    {
+      "from": "section:DC24-G06",
+      "to": "bus:AC380V-LOWER",
+      "role": "引自",
+      "basis": "下部 AC380V → AC380→DC24 变换器 06（DC24-G06 路径）。"
+    },
+    {
+      "from": "section:DC24-G07",
+      "to": "bus:AC380V-LOWER",
+      "role": "引自",
+      "basis": "下部 AC380V → AC380→DC24 变换器 07（DC24-G07 路径）。"
+    },
+    {
+      "from": "section:DC24-G08",
+      "to": "bus:AC380V-LOWER",
+      "role": "引自",
+      "basis": "下部 AC380V → AC380→DC24 变换器 08（DC24-G08 路径）。"
+    },
+    {
+      "from": "section:DC24-G09",
+      "to": "bus:AC380V-LOWER",
+      "role": "引自",
+      "basis": "下部 AC380V → AC380→DC24 变换器 09（DC24-G09 路径）。"
+    },
+    {
+      "from": "section:BAT-LINK",
+      "to": "bus:AC380V-LOWER",
+      "role": "引自",
+      "basis": "AC380→DC24（S08 下）→ P-108（BAT-LINK 路径）。"
+    },
+    {
+      "from": "section:BAT-LINK",
+      "to": "bus:BAT-RAIL",
+      "role": "经 100A 接",
+      "basis": "P-109 2(1X25) 经 100A 保护元件至 BAT-RAIL（BAT-LINK 描述）。"
+    },
+    {
+      "from": "section:DC24-G01",
+      "to": "bus:BAT-RAIL",
+      "role": "经 50A 二极管接",
+      "basis": "该段经 50A 二极管接电池轨 BAT-RAIL（DC24-G01 描述）。"
+    },
+    {
+      "from": "section:DC24-G02",
+      "to": "bus:BAT-RAIL",
+      "role": "经 50A 二极管接",
+      "basis": "该段经 50A 二极管接电池轨 BAT-RAIL（DC24-G02 描述）。"
+    },
+    {
+      "from": "section:DC24-G03",
+      "to": "bus:BAT-RAIL",
+      "role": "经 50A 二极管接",
+      "basis": "该段经 50A 二极管接电池轨 BAT-RAIL（DC24-G03 描述）。"
+    }
+  ],
+  "section_equipment_links": [
+    {
+      "from": "section:P-TM",
+      "to": "equipment:transformer-P-TM",
+      "basis": "P-TM 变压器链路主设备（P-TM 分组；03 序号 6）。"
+    },
+    {
+      "from": "section:DC24-G01",
+      "to": "equipment:converter-AC380-DC24",
+      "basis": "G01 由 AC380→DC24 变换器 01 供电（DC24-G01 路径；03 序号 11 按供电段归并）。"
+    },
+    {
+      "from": "section:DC24-G02",
+      "to": "equipment:converter-AC380-DC24",
+      "basis": "G02 由 AC380→DC24 变换器 02 供电（DC24-G02 路径）。"
+    },
+    {
+      "from": "section:DC24-G03",
+      "to": "equipment:converter-AC380-DC24",
+      "basis": "G03 由 AC380→DC24 变换器 03 供电（DC24-G03 路径）。"
+    },
+    {
+      "from": "section:DC24-G04",
+      "to": "equipment:converter-AC380-DC24",
+      "basis": "G04 由 AC380→DC24 变换器 04 供电（DC24-G04 路径）。"
+    },
+    {
+      "from": "section:DC24-G05",
+      "to": "equipment:converter-AC380-DC24",
+      "basis": "G05 由 AC380→DC24 变换器 05 供电（DC24-G05 路径）。"
+    },
+    {
+      "from": "section:DC24-G06",
+      "to": "equipment:converter-AC380-DC24",
+      "basis": "G06 由 AC380→DC24 变换器 06 供电（DC24-G06 路径）。"
+    },
+    {
+      "from": "section:DC24-G07",
+      "to": "equipment:converter-AC380-DC24",
+      "basis": "G07 由 AC380→DC24 变换器 07 供电（DC24-G07 路径）。"
+    },
+    {
+      "from": "section:DC24-G08",
+      "to": "equipment:converter-AC380-DC24",
+      "basis": "G08 由 AC380→DC24 变换器 08 供电（DC24-G08 路径）。"
+    },
+    {
+      "from": "section:DC24-G09",
+      "to": "equipment:converter-AC380-DC24",
+      "basis": "G09 由 AC380→DC24 变换器 09 供电（DC24-G09 路径）。"
+    },
+    {
+      "from": "section:DC24-G01",
+      "to": "equipment:diode-50A",
+      "basis": "DC24-G01 经 50A 二极管接 BAT-RAIL（DC24-G01 描述）。"
+    },
+    {
+      "from": "section:DC24-G02",
+      "to": "equipment:diode-50A",
+      "basis": "DC24-G02 经 50A 二极管接 BAT-RAIL（DC24-G02 描述）。"
+    },
+    {
+      "from": "section:DC24-G03",
+      "to": "equipment:diode-50A",
+      "basis": "DC24-G03 经 50A 二极管接 BAT-RAIL（DC24-G03 描述）。"
+    },
+    {
+      "from": "section:DC12-G01",
+      "to": "equipment:converter-DC24-DC12",
+      "basis": "DC12-G01 由 S09 的 DC24→DC12 变换器供电（DC12-G01 路径）。"
+    },
+    {
+      "from": "section:DC12-G02",
+      "to": "equipment:converter-DC24-DC12",
+      "basis": "DC12-G02 由 S13 上的 DC24→DC12 变换器供电（DC12-G02 路径）。"
+    },
+    {
+      "from": "section:DC12-G03",
+      "to": "equipment:converter-DC24-DC12",
+      "basis": "DC12-G03 由 S13 下的 DC24→DC12 变换器供电（DC12-G03 路径）。"
+    },
+    {
+      "from": "section:BAT",
+      "to": "equipment:battery-bank",
+      "basis": "应急蓄电池组：6 只电池符号、2 排×3 列（BAT 描述；03 序号 14）。"
+    },
+    {
+      "from": "section:BAT-LINK",
+      "to": "equipment:converter-AC380-DC24",
+      "basis": "BAT-LINK 充电回路经 AC380→DC24 变换器（S08 下）；03 序号 11 记 10 台中 1 台用于 P-108 充电。"
+    },
+    {
+      "from": "section:BAT-LINK",
+      "to": "equipment:battery-bank",
+      "basis": "BAT-LINK 为应急蓄电池组充放电回路（BAT-LINK 描述）。"
+    },
+    {
+      "from": "section:BAT-LINK",
+      "to": "equipment:protection-100A",
+      "basis": "P-109 经 100A 保护元件至 BAT-RAIL（BAT-LINK 描述；03 序号 9）。"
+    },
+    {
+      "from": "section:BAT-LINK",
+      "to": "equipment:diode-50A",
+      "basis": "BAT-RAIL → 3×50A 二极管 → G01 / G02 / G03（BAT-LINK 描述；03 序号 10）。"
+    }
+  ],
+  "circuit_equipment_links": [
+    {
+      "from": "circuit:P-104",
+      "to": "equipment:transformer-P-TM",
+      "basis": "P-104 3X10 为 P-TM 一次侧（P-TM 描述）。"
+    },
+    {
+      "from": "circuit:P-105",
+      "to": "equipment:transformer-P-TM",
+      "basis": "P-105 3X25 为 P-TM 二次侧（P-TM 描述）。"
+    },
+    {
+      "from": "circuit:P-107",
+      "to": "equipment:ups",
+      "basis": "P-107 输入仪器舱 UPS 电源模块（P-107 记录；03 序号 13）。"
+    },
+    {
+      "from": "circuit:P-108",
+      "to": "equipment:converter-AC380-DC24",
+      "basis": "P-108 为应急蓄电池组充电线，来自 AC380→DC24 变换器（BAT-LINK 描述）。"
+    },
+    {
+      "from": "circuit:P-108",
+      "to": "equipment:battery-bank",
+      "basis": "P-108 2(1X25) 为蓄电池充电线（BAT-LINK 描述）。"
+    },
+    {
+      "from": "circuit:P-109",
+      "to": "equipment:battery-bank",
+      "basis": "P-109 为应急蓄电池组放电 / DC24 母排（P-109 记录）。"
+    },
+    {
+      "from": "circuit:P-109",
+      "to": "equipment:protection-100A",
+      "basis": "P-109 2(1X25) 经 100A 保护元件至 BAT-RAIL（P-109 记录）。"
+    }
+  ],
+  "review_circuit_links": {
+    "Q-01": [
+      "circuit:P-103",
+      "circuit:P-102"
+    ],
+    "Q-02": [
+      "circuit:P-44",
+      "circuit:P-77"
+    ],
+    "Q-03": [
+      "circuit:P-32",
+      "circuit:P-33"
+    ],
+    "Q-04": [
+      "circuit:P-24",
+      "circuit:P-25",
+      "circuit:P-26",
+      "circuit:P-27",
+      "circuit:P-28"
+    ],
+    "Q-05": [
+      "circuit:P-106"
+    ],
+    "Q-06": [
+      "circuit:P-107"
+    ],
+    "Q-07": [
+      "circuit:P-85",
+      "circuit:P-86",
+      "circuit:P-87",
+      "circuit:P-88",
+      "circuit:P-89",
+      "circuit:P-90",
+      "circuit:P-91"
+    ],
+    "Q-08": [
+      "circuit:FA-10"
+    ],
+    "Q-09": [],
+    "Q-10": [
+      "circuit:P-100",
+      "circuit:P-101",
+      "circuit:P-105"
+    ],
+    "Q-11": [
+      "circuit:P-40",
+      "circuit:P-56",
+      "circuit:P-49",
+      "circuit:P-63",
+      "circuit:P-80",
+      "circuit:P-44",
+      "circuit:P-72",
+      "circuit:P-22"
+    ],
+    "Q-13": [
+      "circuit:P-100",
+      "circuit:P-101",
+      "circuit:P-102"
+    ],
+    "Q-12": [
+      "circuit:P-100",
+      "circuit:P-101",
+      "circuit:P-102",
+      "circuit:P-1",
+      "circuit:P-2",
+      "circuit:P-3",
+      "circuit:P-4",
+      "circuit:P-106",
+      "circuit:SP-01",
+      "circuit:P-104",
+      "circuit:P-105",
+      "circuit:P-30",
+      "circuit:P-31",
+      "circuit:P-32",
+      "circuit:P-33",
+      "circuit:FA-10"
+    ]
+  },
+  "review_link_note": "按复核标题 / 正文提到的回路编号映射；Q-12 取其所列 3 张图幅中 phase_label=null 的回路（16 条）；Q-09 为 QF47 跳号，无回路节点。",
+  "unlinked_cable_circuits": [
+    "SP-01",
+    "SP-02",
+    "SP-03",
+    "SP-04"
+  ]
+}
