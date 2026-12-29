@@ -26,6 +26,7 @@
   单文件离线界面，含总览、供电图谱、图谱工作台、回路台账、复核与变更、本体与数据 6 个标签。  
   **首次打开需登录**：唯一授权账号为 **kewang**（初始密码见管理员交接信息，仓库不保存明文密码）；**无注册入口**。  
   最方便：Clone 或下载本仓库后直接双击 index.html；若要在线访问，可在 GitHub 仓库 **Settings → Pages** 选择 main 分支 / (root) 启用 GitHub Pages（.nojekyll 已添加）。
+  **单回路视图已改为规则导图**：① 供电归属 → ② 回路元件 → ③ 关联设备 → ④ 图证 → ⑤ 复核 / 旧版差异 五区定位，关系标签自动避让并去重（仅 `circuit:<code>` 单回路预设；其他预设布局不变）。
 - **图谱数据与说明**：[knowledge_graph_V4/README.md](knowledge_graph_V4/README.md)  
   规范节点/边 JSONL、CSV、Graph JSON、Cypher、schema、stats、validation、独立审计与可重跑脚本。
 - **甲方审阅报告**（40 页）：
@@ -61,7 +62,7 @@
 - **数据副本**：data/（kg_nodes.jsonl、kg_edges.jsonl、kg_nodes.csv、kg_edges.csv、kg_triples.tsv、kg_graph.json、kg_schema.json、kg_stats.json、neo4j_import.cypher、kg_validation_report.md、independent_audit.md 等）
 - **可重跑数据工程**：knowledge_graph_V4/ 下有 build、validate、Cypher 导出脚本与完整 schema / supplement
 - **报告与交付文档**：docs/
-- **预览截图**：19 张 preview_*.png（15 张 1440×900 + 3 张 1920×1080 + preview_login.png 登录页）
+- **预览截图**：20 张 preview_*.png（16 张 1440×900 + 3 张 1920×1080 + preview_login.png 登录页）
 
 ## 领域口径与边界
 
@@ -76,5 +77,5 @@
 
 - 数据基准：**V4.1 全电路识别版**（2026-12-26 人工复核完成）
 - 图谱本体：**kg_v4_1_detail_v1.0**
-- 界面版本：**V4.1 详细版 · 登录门禁版**（SHA-256 CEEDC6C7E9E423AC6476B3A664B0F028D67C1DE2E4B1D468D2F102A882BD929A）
+- 界面版本：**V4.1 详细版 · 登录门禁版 · 单回路规则导图**（SHA-256 10F8E9C4980112935E8AFB9D438A62AAEFA894757ADF56533102E2CE740C3CCF）
 - 独立审计：数据层 PASS / 界面审计 PASS；4 条初轮保留项已关闭，1 项 P0 点击缺陷已修复并复测
